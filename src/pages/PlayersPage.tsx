@@ -1,10 +1,42 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { RootState } from "../redux/store";
+import { useState } from "react";
+import { setPlayers, setScores } from "../redux/reducers/GameState";
+import { generateInitialScores } from "../helpers";
+
+interface FormState {
+  [key: string]: string;
+}
 
 const PlayersPage = () => {
+  const [formValues, setFormValues] = useState<FormState>({});
+
+  const { noOfPlayers } = useSelector(
+    (state: RootState) => state?.gameState || {}
+  );
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const newFormValues = { ...formValues };
+
+    newFormValues[name] = value;
+    setFormValues(newFormValues);
+  };
 
   const _handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
+
+    const players = [] as string[];
+
+    Object.keys(formValues).forEach((key) => players.push(formValues[key]));
+    dispatch(setPlayers(players));
+
+    const scores = generateInitialScores(players);
+    dispatch(setScores(scores));
+
     navigate("/scores");
   };
 
@@ -16,15 +48,24 @@ const PlayersPage = () => {
         </h1>
 
         <form className="players__wrapper-form" onSubmit={_handleSubmit}>
-          <div className="players__form-group">
-            <label htmlFor="player1">Enter Player 1:</label>
-            <input type="text" id="player1" />
-          </div>
+          {Array(noOfPlayers)
+            .fill("")
+            .map((_, index: number) => (
+              <div key={index} className="players__form-group">
+                <label htmlFor={`player${index + 1}`}>
+                  Enter Player {index + 1}:
+                </label>
 
-          <div className="players__form-group">
-            <label htmlFor="player2">Enter Player 2:</label>
-            <input type="text" id="player2" />
-          </div>
+                <input
+                  type="text"
+                  name={`player${index + 1}`}
+                  id={`player${index + 1}`}
+                  required
+                  value={formValues[`player${index + 1}`] || ""}
+                  onChange={_handleChange}
+                />
+              </div>
+            ))}
 
           <button type="submit" className="btn-primary">
             Next

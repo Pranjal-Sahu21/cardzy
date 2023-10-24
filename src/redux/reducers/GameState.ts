@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { GameState } from "../../types";
+import { GameState, Scores } from "../../types";
 
 const initialState: GameState = {
   maxScore: null,
@@ -24,13 +24,17 @@ const GameStateSlice = createSlice({
       state.players = action.payload;
     },
 
+    setScores(state, action: PayloadAction<Scores>) {
+      state.scores = action.payload;
+    },
+
     resetGameState() {
       return initialState;
     },
   },
 });
 
-export const { setMaxScore, setNoOfPlayers, setPlayers } =
+export const { setMaxScore, setNoOfPlayers, setPlayers, setScores } =
   GameStateSlice.actions;
 
 export const gameStateReducer = GameStateSlice.reducer;
