@@ -34,7 +34,12 @@ const GameStateSlice = createSlice({
   },
 });
 
-export const { setMaxScore, setNoOfPlayers, setPlayers, setScores } =
-  GameStateSlice.actions;
+export const {
+  setMaxScore,
+  setNoOfPlayers,
+  setPlayers,
+  setScores,
+  resetGameState,
+} = GameStateSlice.actions;
 
 export const gameStateReducer = GameStateSlice.reducer;

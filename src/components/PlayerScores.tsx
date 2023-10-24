@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../redux/store";
+import { setScores } from "../redux/reducers/GameState";
 
 type PlayerScoreProps = {
   name: string;
@@ -7,6 +10,23 @@ type PlayerScoreProps = {
 
 const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
   const [showInput, setShowInput] = useState(false);
+  const [score, setScore] = useState("");
+
+  const { scores: globalScores } = useSelector(
+    (state: RootState) => state?.gameState || {}
+  );
+  const dispatch = useDispatch();
+
+  const _handleBlur = () => {
+    setShowInput(false);
+    if (!score) return;
+
+    const scoresCopy = structuredClone(globalScores);
+    scoresCopy[name]?.scores?.push(+score);
+    scoresCopy[name].totalScore += +score;
+    dispatch(setScores(scoresCopy));
+    setScore("");
+  };
 
   return (
     <div className="scores__wrapper-player">
@@ -15,7 +35,11 @@ const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
       </div>
 
       {scores?.length
-        ? scores?.map((score) => <p className="score">{score}</p>)
+        ? scores?.map((score, index: number) => (
+            <p key={index} className="score">
+              {score}
+            </p>
+          ))
         : null}
 
       {showInput && (
@@ -23,7 +47,10 @@ const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
           type="text"
           className="player__score-input"
           autoFocus
-          onBlur={() => setShowInput(false)}
+          value={score}
+          onChange={(e) => setScore(e.target.value)}
+          onBlur={_handleBlur}
+          required
         />
       )}
 
