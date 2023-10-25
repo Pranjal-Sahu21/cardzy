@@ -241,10 +241,19 @@ button {
   -moz-transform: translateX(-50%);
   -ms-transform: translateX(-50%);
   -o-transform: translateX(-50%);
+  margin-bottom: 0.5rem;
 }
 
 .player__score-input:focus {
   border: 1px solid var(--primary);
+}
+
+.player__score-total {
+  color: var(--white);
+}
+
+.player__score-total span {
+  color: var(--primary);
 }
 
 .scores__wrapper-player .add-btn {

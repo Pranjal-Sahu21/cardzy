@@ -54,6 +54,10 @@ const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
         />
       )}
 
+      <p className="player__score-total">
+        Total: <span>{globalScores[name]?.totalScore}</span>
+      </p>
+
       <button
         className="btn-primary add-btn"
         onClick={() => setShowInput(true)}
