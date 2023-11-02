@@ -3,7 +3,7 @@
 
 :root {
   /* colors */
-  --primary: #9900ff;
+  --primary: #11c900;
   --dark-grey: #222222;
   --light-grey: #cccccc;
   --white: #ffffff;
@@ -250,10 +250,12 @@ button {
 
 .player__score-total {
   color: var(--white);
+  font-size: 1.25rem;
 }
 
 .player__score-total span {
   color: var(--primary);
+  font-weight: 500;
 }
 
 .scores__wrapper-player .add-btn {
