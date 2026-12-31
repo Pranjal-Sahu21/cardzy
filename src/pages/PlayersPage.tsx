@@ -13,10 +13,16 @@ const PlayersPage = () => {
   const [formValues, setFormValues] = useState<FormState>({});
 
   const { noOfPlayers } = useSelector(
-    (state: RootState) => state?.gameState || {}
+    (state: RootState) => state?.gameState || {},
   );
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  // Check form validity
+  const IS_FORM_VALID = Boolean(
+    Object.values(formValues)?.length &&
+    Object.values(formValues).every((v) => v?.trim() !== ""),
+  );
 
   const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -29,9 +35,13 @@ const PlayersPage = () => {
   const _handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
 
+    if (!IS_FORM_VALID) return;
+
     const players = [] as string[];
 
-    Object.keys(formValues).forEach((key) => players.push(formValues[key]));
+    Object.keys(formValues).forEach((key) =>
+      players.push(formValues[key]?.trim()),
+    );
     dispatch(setPlayers(players));
 
     const scores = generateInitialScores(players);
@@ -67,7 +77,11 @@ const PlayersPage = () => {
               </div>
             ))}
 
-          <button type="submit" className="btn-primary">
+          <button
+            disabled={!IS_FORM_VALID}
+            type="submit"
+            className="btn-primary"
+          >
             Next
           </button>
         </form>
