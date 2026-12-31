@@ -3,12 +3,11 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setMaxScore, setNoOfPlayers } from "../redux/reducers/GameState";
 import { showToast } from "../helpers";
+import { FormValidity } from "../types";
 
 interface FormState {
   [key: string]: string;
 }
-
-type FormValidity = { valid: boolean; errorMessage: string };
 
 const HomePage = () => {
   const [formValues, setFormValues] = useState<FormState>({
