@@ -18,7 +18,7 @@ export const showToast = (
   message: string,
   type = "error" as string,
   duration = 2000 as number,
-  id?: unknown
+  id?: unknown,
 ) => {
   toast.dismiss();
 
@@ -39,16 +39,16 @@ export const isGameOver = (scores: Scores) => {
   return isOver;
 };
 
-export const findWinner = (scores: Scores) => {
-  let winner = "";
+export const findWinners = (scores: Scores) => {
+  let winners: String[] = [];
   let lowestScore = Number.MAX_VALUE;
 
   Object.keys(scores).forEach((player) => {
-    if (scores[player].totalScore < lowestScore) {
+    if (scores[player].totalScore <= lowestScore) {
       lowestScore = scores[player].totalScore;
-      winner = player;
+      winners.push(player);
     }
   });
 
-  return winner;
+  return winners;
 };
