@@ -8,6 +8,8 @@ interface FormState {
   [key: string]: string;
 }
 
+type FormValidity = { valid: boolean; errorMessage: string };
+
 const HomePage = () => {
   const [formValues, setFormValues] = useState<FormState>({
     maxScore: "",
@@ -16,6 +18,31 @@ const HomePage = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const _validateForm = (formValues: FormState): FormValidity => {
+    let result: FormValidity = { valid: true, errorMessage: "" };
+
+    // check for empty values
+    if (
+      formValues["maxScore"]?.trim() === "" ||
+      formValues["noOfPlayers"]?.trim() === ""
+    ) {
+      result.valid = false;
+      result.errorMessage = "All fields are required.";
+    }
+    // max score validation
+    else if (+formValues["maxScore"] < 1) {
+      result.valid = false;
+      result.errorMessage = "Max score must be greater than 0.";
+    }
+    // no. of players validation
+    else if (+formValues["noOfPlayers"] < 2) {
+      result.valid = false;
+      result.errorMessage = "Atleast 2 players are required.";
+    }
+
+    return result;
+  };
 
   const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -35,12 +62,10 @@ const HomePage = () => {
   const _handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
 
-    // check for empty values
-    const isFormValid =
-      formValues["maxScore"]?.trim() && formValues["noOfPlayers"]?.trim();
+    const { valid, errorMessage } = _validateForm({ ...formValues });
 
-    if (!isFormValid) {
-      showToast("All fields are required.");
+    if (!valid) {
+      showToast(errorMessage);
       return;
     }
 
