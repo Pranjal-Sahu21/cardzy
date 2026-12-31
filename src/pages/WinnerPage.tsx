@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../redux/store";
-import { findWinner } from "../helpers";
+import { findWinners } from "../helpers";
 import { resetGameState } from "../redux/reducers/GameState";
 import { useNavigate } from "react-router-dom";
 
@@ -10,9 +10,9 @@ const WinnerPage = () => {
   const navigate = useNavigate();
 
   const _isWinner = (player: string) => {
-    const winner = findWinner(scores);
+    const winners = findWinners(scores);
 
-    return winner === player;
+    return winners.includes(player);
   };
 
   return (
