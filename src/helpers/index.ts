@@ -41,13 +41,10 @@ export const isGameOver = (scores: Scores) => {
 
 export const findWinners = (scores: Scores) => {
   let winners: String[] = [];
-  let lowestScore = Number.MAX_VALUE;
+  let lowestScore = Math.min(...Object.values(scores).map((s) => s.totalScore));
 
   Object.keys(scores).forEach((player) => {
-    if (scores[player].totalScore <= lowestScore) {
-      lowestScore = scores[player].totalScore;
-      winners.push(player);
-    }
+    if (scores[player].totalScore === lowestScore) winners.push(player);
   });
 
   return winners;
