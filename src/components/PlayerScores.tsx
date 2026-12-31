@@ -17,6 +17,18 @@ const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
   );
   const dispatch = useDispatch();
 
+  const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+
+    // Add validation for non numeric values
+    const normalizedVal = value?.trim();
+    const isNumber = !isNaN(+normalizedVal);
+
+    if (!isNumber) return;
+
+    setScore(value);
+  };
+
   const _handleBlur = () => {
     setShowInput(false);
     if (!score) return;
@@ -44,11 +56,11 @@ const PlayerScores = ({ name, scores }: PlayerScoreProps) => {
 
       {showInput && (
         <input
-          type="text"
+          type="tel"
           className="player__score-input"
           autoFocus
           value={score}
-          onChange={(e) => setScore(e.target.value)}
+          onChange={_handleChange}
           onBlur={_handleBlur}
           required
         />
