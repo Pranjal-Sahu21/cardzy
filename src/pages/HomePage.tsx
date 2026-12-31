@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setMaxScore, setNoOfPlayers } from "../redux/reducers/GameState";
+import { showToast } from "../helpers";
 
 interface FormState {
   [key: string]: string;
@@ -18,6 +19,13 @@ const HomePage = () => {
 
   const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+
+    // Add validation for non numeric values
+    const normalizedVal = value?.trim();
+    const isNumber = !isNaN(+normalizedVal);
+
+    if (!isNumber) return;
+
     const newFormValues = { ...formValues };
 
     newFormValues[name] = value;
@@ -26,6 +34,15 @@ const HomePage = () => {
 
   const _handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
+
+    // check for empty values
+    const isFormValid =
+      formValues["maxScore"]?.trim() && formValues["noOfPlayers"]?.trim();
+
+    if (!isFormValid) {
+      showToast("All fields are required.");
+      return;
+    }
 
     dispatch(setMaxScore(+formValues["maxScore"]));
     dispatch(setNoOfPlayers(+formValues["noOfPlayers"]));
@@ -44,7 +61,7 @@ const HomePage = () => {
           <div className="home__form-group">
             <label htmlFor="max-score">Enter max score:</label>
             <input
-              type="text"
+              type="tel"
               name="maxScore"
               id="max-score"
               value={formValues["maxScore"]}
@@ -56,7 +73,7 @@ const HomePage = () => {
           <div className="home__form-group">
             <label htmlFor="players">Enter no. of players:</label>
             <input
-              type="text"
+              type="tel"
               name="noOfPlayers"
               id="players"
               value={formValues["noOfPlayers"]}
