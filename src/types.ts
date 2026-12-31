@@ -11,3 +11,5 @@ export type Scores = {
     totalScore: number;
   };
 };
+
+export type FormValidity = { valid: boolean; errorMessage: string };

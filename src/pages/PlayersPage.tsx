@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { RootState } from "../redux/store";
 import { useState } from "react";
 import { setPlayers, setScores } from "../redux/reducers/GameState";
-import { generateInitialScores } from "../helpers";
+import { generateInitialScores, showToast } from "../helpers";
+import { FormValidity } from "../types";
 
 interface FormState {
   [key: string]: string;
@@ -18,11 +19,28 @@ const PlayersPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // Check form validity
-  const IS_FORM_VALID = Boolean(
-    Object.values(formValues)?.length &&
-    Object.values(formValues).every((v) => v?.trim() !== ""),
-  );
+  const _validateForm = (formValues: FormState): FormValidity => {
+    let result: FormValidity = { valid: true, errorMessage: "" };
+
+    const playerNames = Object.values(formValues);
+    const normalizedPlayerNames = [...new Set(playerNames)];
+
+    const hasDupllicateNames =
+      playerNames.length !== normalizedPlayerNames.length;
+
+    // check for empty values
+    if (Boolean(playerNames.some((v) => v?.trim() === ""))) {
+      result.valid = false;
+      result.errorMessage = "Player names can't be empty.";
+    }
+    // prevent duplicate names
+    else if (hasDupllicateNames) {
+      result.valid = false;
+      result.errorMessage = "Players can't have same name.";
+    }
+
+    return result;
+  };
 
   const _handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -35,7 +53,12 @@ const PlayersPage = () => {
   const _handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e) e.preventDefault();
 
-    if (!IS_FORM_VALID) return;
+    const { valid, errorMessage } = _validateForm({ ...formValues });
+
+    if (!valid) {
+      showToast(errorMessage);
+      return;
+    }
 
     const players = [] as string[];
 
@@ -77,11 +100,7 @@ const PlayersPage = () => {
               </div>
             ))}
 
-          <button
-            disabled={!IS_FORM_VALID}
-            type="submit"
-            className="btn-primary"
-          >
+          <button type="submit" className="btn-primary">
             Next
           </button>
         </form>
